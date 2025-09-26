@@ -1,0 +1,333 @@
+		static int flag = 0, equal = 1, error = 0, point = 1;
+		char action = 0;
+		double nmb = 0;
+
+	private: System::Void btn_1_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(1);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(1, number);
+	}
+
+	private: System::Void btn_2_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(2);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(2, number);
+	}
+
+	private: System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
+
+	private: System::Void btn_3_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(3);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(3, number);
+	}
+
+	private: System::Void btn_4_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(4);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(4, number);
+	}
+
+	private: System::Void btn_5_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(5);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(5, number);
+	}
+
+	private: System::Void btn_6_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(6);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(6, number);
+	}
+
+	private: System::Void btn_7_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(7);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(7, number);
+	}
+
+	private: System::Void btn_8_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(8);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(8, number);
+	}
+
+	private: System::Void btn_9_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(9);
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(9, number);
+	}
+
+	private: System::Void btn_plus_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 0)
+			standart(1);
+	}
+
+	private: System::Void btn_equal_Click(System::Object^ sender, System::EventArgs^ e) {
+		double result;
+		if (error == 0)
+		{
+			result = System::Convert::ToDouble(tb_TB->Text);
+			if (action != 0 && action != '%' && flag < 3 && flag != 0)
+			{
+				lbl_label->Text = "";
+				result = 0;
+			}
+			if (action != 0 && action != '%' && flag >= 3)
+			{
+				lbl_label->Text = "";
+				result = 1;
+			}
+			lbl_label->Text = "";
+			tb_TB->Text = couting(result);
+		}
+		flag = 0;
+		action = 0;
+		nmb = 0;
+	}
+
+	private: System::Void btn_point_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+			tb_TB->Text = System::Convert::ToString(0);
+		if (System::Convert::ToDouble(tb_TB->Text) >= 0 && point == 1)
+			point = 10;
+		if (System::Convert::ToDouble(tb_TB->Text) < 0 && point == -1)
+			point = -10;
+	}
+
+	private: System::Void btn_erase_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (equal == 1)
+		{
+			tb_TB->Text = System::Convert::ToString(0);
+			lbl_label->Text = "";
+			nmb = 0;
+		}
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		if (abs(point) <= 10)
+		{
+			if (number >= 0)
+				point = 1;
+			else
+				point = -1;
+			number = (int)(number / 10);
+			tb_TB->Text = System::Convert::ToString(number);
+		}
+		else
+		{
+			point = ariphmetic(point, 10, '/');
+			number = ariphmetic(number, point / 10, '*');
+			number = ((int)number) / ((double)(point / 10));
+			tb_TB->Text = System::Convert::ToString(number);
+		}
+	}
+
+	private: System::Void btn_minus_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 0)
+			standart(2);
+	}
+
+	private: System::Void btn_multi_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 0)
+			standart(3);
+	}
+
+	private: System::Void btn_divide_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 0)
+			standart(4);
+	}
+
+	private: System::Void btn_swap_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 0)
+		{
+			double result = -1 * System::Convert::ToDouble(tb_TB->Text);
+			tb_TB->Text = System::Convert::ToString(result);
+			point = ariphmetic(-1, point, '*');
+		}
+	}
+
+	private: System::Void btn_sqrt_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 0)
+		{
+			double result = System::Convert::ToDouble(tb_TB->Text);
+			tb_TB->Text = radical(result);
+		}
+		equal = 1;
+		action = '%';
+		point = 1;
+	}
+
+	private: System::Void btn_0_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (error == 1)
+		{
+			point = 1;
+			tb_TB->Text = System::Convert::ToString(0);
+		}
+		double number = System::Convert::ToDouble(tb_TB->Text);
+		tb_TB->Text = stuffing(0, number);
+	}
+
+
+
+
+	private: System::String^ stuffing(double digit, double number) {
+		System::String^ value;
+		error = 0;
+		if (action == '%' && point < 0)
+			point = ariphmetic(-1, point, '*');
+		action = 0;
+		if (equal == 1)
+		{
+			equal = 0;
+			double buff = digit / (double)point;
+			if (point == 10)
+				point = ariphmetic(point, 10, '*');
+			return value = System::Convert::ToString(buff);
+		}
+		if (abs(point) == 1 && abs(number) < pow(10, 10))
+		{
+			number = ariphmetic(10, number, '*');
+			number = ariphmetic(number, digit * point, '+');
+			return value = System::Convert::ToString(number);
+		}
+		if (number * point < pow(10, 10))
+		{
+			double ivan = ariphmetic(digit, (double)point, '/');
+			number = ariphmetic(number, ivan, '+');
+			point = ariphmetic(10, point, '*');
+			return value = System::Convert::ToString(number);
+		}
+		return System::Convert::ToString(number);
+	}
+
+	private: System::String^ couting(double result)
+	{
+		equal = 1;
+		point = 1;
+		switch (flag)
+		{
+		case 1:
+			return System::Convert::ToString(ariphmetic(nmb, result, '+'));
+			break;
+		case 2:
+			return System::Convert::ToString(ariphmetic(nmb, result, '-'));
+			break;
+		case 3:
+			return System::Convert::ToString(ariphmetic(nmb, result, '*'));
+			break;
+		case 4:
+			if (result == 0)
+			{
+				error = 1;
+				return "Error!";
+			}
+			else
+				return System::Convert::ToString(ariphmetic(nmb, result, '/'));
+			break;
+		}
+		return System::Convert::ToString(result);
+	}
+
+	private: void standart(int digit) {
+		System::String^ str;
+		switch (flag)
+		{
+			case 1:
+				if (action != '+')
+					nmb += System::Convert::ToDouble(tb_TB->Text);
+				break;
+			case 2:
+				if (action != '-')
+					nmb -= System::Convert::ToDouble(tb_TB->Text);
+				break;
+			case 3:
+				if (action != '*')
+					nmb *= System::Convert::ToDouble(tb_TB->Text);
+				break;
+			case 4:
+				divide(str);
+				break;
+			default:
+				nmb = System::Convert::ToDouble(tb_TB->Text);
+				break;
+		}
+		if (error == 0)
+		{
+			str = System::Convert::ToString(nmb) + operation(digit);
+			flag = digit;
+		}
+		lbl_label->Text = str;
+		equal = 1;
+		point = 1;
+	}
+	 
+	private: void divide(System::String^ str)
+	{
+		if (action != '/')
+		{
+			if (System::Convert::ToDouble(tb_TB->Text) != 0)
+				nmb /= System::Convert::ToDouble(tb_TB->Text);
+			else
+			{
+				tb_TB->Text = System::Convert::ToString("Error!");
+				error = 1;
+				nmb = 0;
+				flag = 0;
+				str = "";
+			}
+		}
+	}
+
+	private: System::String^ operation(int digit)
+	{
+		System::String^ str;
+		switch (digit)
+		{
+			case 1:
+				str = " +";
+				action = '+';
+				break;
+			case 2:
+				str = " -";
+				action = '-';
+				break;
+			case 3:
+				str = " *";
+				action = '*';
+				break;
+			case 4:
+				action = '/';
+				str = " /";
+				break;
+		}
+		return str;
+	}
+
+	private: System::String^ radical(double result)
+	{
+		if (result < 0)
+		{
+			error = 1;
+			flag = 0;
+			nmb = 0;
+			lbl_label->Text = "";
+			return "Error!";
+		}
+		else
+		{
+			result = sqrt(result);
+			return System::Convert::ToString(result);
+		}
+	}
+
+	private: System::Void tb_TextChanged(System::Object^ sender, System::EventArgs^ e) {
+	}
